@@ -85,33 +85,34 @@ ARM = {"down": DOWN,
        "swing1": ([(75, 71), (80, 75), (87, 82), (86, 87), (80, 88), (75, 83)], (83, 84, 90, 91))}
 STRIDE = (((-9, -1), (9, -5)), ((-3, 0), (4, -7)), ((9, -5), (-9, -1)), ((4, -7), (-3, 0)))    # foot offsets (left, right)
 def mirror(a): pts, (x0, y0, x1, y1) = a; return [(127-x, y) for x, y in pts], (127-x1, y0, 127-x0, y1)
-def character(left="down", right="down", face_="smile", stride=None, laptop=None):
+def character(left="down", right="down", face_="smile", stride=None, laptop=None, body=True):
     canvas(128, 128)
     # ---------- body
     hairback = shape([(37, 40), (40, 24), (62, 14), (86, 24), (91, 44), (88, 58), (80, 62), (46, 62), (38, 56)])
     part(hairback, HR2, HRL)
-    feet = STRIDE[stride] if stride is not None else ((0, 0), (0, 0))
-    for x, (fx, fy) in zip((52, 64), feet):              # jeans, shoes
-        part(poly([(x, 92), (x+11, 92), (x+11+fx, 104+fy), (x+1+fx, 104+fy)]), (72, 98, 150), (28, 36, 66))
-        if stride is None: rect(x+9, 94, x+10, 103, (54, 74, 122)); rect(x+3, 95, x+4, 102, (104, 132, 184))
-        x += fx
-        part(shape([(x-2, 105.5+fy), (x-1, 102+fy), (x+4, 100+fy), (x+10, 101+fy), (x+11, 105.5+fy)]), (246, 246, 250), (60, 60, 76))
-        rect(x-1, 105+fy, x+9, 105+fy, (190, 194, 210)); rect(x+3, 102+fy, x+6, 102+fy, (190, 194, 210))
-    for pts, hand in (mirror(ARM[left]), ARM[right]):
-        part(ell(*hand), SK, SKL); part(shape(pts), SW, SWL)
-    torso = shape([(53, 71), (64, 69), (74, 71), (76, 80), (76, 93), (64, 95), (51, 93), (51, 80)])
-    part(torso, SW, SWL)
-    put(torso & poly([(72, 70), (84, 70), (84, 98), (74, 98)]), SW2)
-    rect(52, 92, 75, 93, SW2); rect(53, 91, 73, 91, SW3)
+    if body:
+        feet = STRIDE[stride] if stride is not None else ((0, 0), (0, 0))
+        for x, (fx, fy) in zip((52, 64), feet):              # jeans, shoes
+            part(poly([(x, 92), (x+11, 92), (x+11+fx, 104+fy), (x+1+fx, 104+fy)]), (72, 98, 150), (28, 36, 66))
+            if stride is None: rect(x+9, 94, x+10, 103, (54, 74, 122)); rect(x+3, 95, x+4, 102, (104, 132, 184))
+            x += fx
+            part(shape([(x-2, 105.5+fy), (x-1, 102+fy), (x+4, 100+fy), (x+10, 101+fy), (x+11, 105.5+fy)]), (246, 246, 250), (60, 60, 76))
+            rect(x-1, 105+fy, x+9, 105+fy, (190, 194, 210)); rect(x+3, 102+fy, x+6, 102+fy, (190, 194, 210))
+        for pts, hand in (mirror(ARM[left]), ARM[right]):
+            part(ell(*hand), SK, SKL); part(shape(pts), SW, SWL)
+        torso = shape([(53, 71), (64, 69), (74, 71), (76, 80), (76, 93), (64, 95), (51, 93), (51, 80)])
+        part(torso, SW, SWL)
+        put(torso & poly([(72, 70), (84, 70), (84, 98), (74, 98)]), SW2)
+        rect(52, 92, 75, 93, SW2); rect(53, 91, 73, 91, SW3)
 
-    # ---------- quarter-zip: tee in the open V, stand collar, short zip, pull
-    put(poly([(57, 69), (71, 69), (64, 77)]), (226, 228, 238))
-    for q in ([(53, 70), (58, 70), (63.5, 76), (61, 79), (54, 75)], [(75, 70), (70, 70), (64.5, 76), (67, 79), (74, 75)]):
-        part(poly(q), SW3, SWL)
-    put(poly([(75, 70), (71, 70), (65, 76), (67, 79), (74, 75)]), (64, 64, 77))
-    rect(62, 77, 65, 85, SWL)
-    for y in range(77, 85): rect(63, y, 64, y, (190, 194, 210) if y % 2 else (112, 116, 134))
-    rect(63, 77, 64, 80, (240, 242, 250)); rect(63, 78, 64, 78, (150, 154, 172))
+        # ---------- quarter-zip: tee in the open V, stand collar, short zip, pull
+        put(poly([(57, 69), (71, 69), (64, 77)]), (226, 228, 238))
+        for q in ([(53, 70), (58, 70), (63.5, 76), (61, 79), (54, 75)], [(75, 70), (70, 70), (64.5, 76), (67, 79), (74, 75)]):
+            part(poly(q), SW3, SWL)
+        put(poly([(75, 70), (71, 70), (65, 76), (67, 79), (74, 75)]), (64, 64, 77))
+        rect(62, 77, 65, 85, SWL)
+        for y in range(77, 85): rect(63, y, 64, y, (190, 194, 210) if y % 2 else (112, 116, 134))
+        rect(63, 77, 64, 80, (240, 242, 250)); rect(63, 78, 64, 78, (150, 154, 172))
 
     # ---------- head
     part(ell(82, 49, 90, 60), SK, SKL); rect(85, 53, 86, 56, SK3)      # ear
@@ -129,6 +130,11 @@ def character(left="down", right="down", face_="smile", stride=None, laptop=None
         px(EY, (46, 51), (76, 51), (46, 50), (76, 50))
     if face_ == "focus":                                     # lowered lids
         for x in (47, 67): rect(x-1, 49, x+9, 52, SK); rect(x, 53, x+8, 54, EY)
+    if face_ == "study":
+        for x, end in ((47, 46), (67, 76)):                  # lowered lids, eyes down, the screen reflected in them
+            rect(x+1, 53, x+7, 60, (255, 255, 255)); rect(x+2, 54, x+7, 60, EY); rect(x+3, 61, x+6, 61, EY); rect(x+3, 57, x+6, 60, BR)
+            rect(x+3, 58, x+4, 60, (206, 234, 255)); px((255, 255, 255), (x+6, 56))
+            rect(x, 52, x+8, 53, EY); px(EY, (end, 52), (end, 53))
     if face_ == "blink":
         for x in (47, 67): rect(x, 56, x+8, 57, EY)
     if face_ == "shock":
@@ -139,6 +145,7 @@ def character(left="down", right="down", face_="smile", stride=None, laptop=None
         for x in (47, 67): stroke([(x, 58), (x+4.5, 53), (x+9, 58)], 2, EY)
     for x in (43, 76): rect(x, 61, x+4, 62, (255, 172, 150)); px((255, 206, 186), (x+1, 61), (x+3, 61))
     if face_ == "shock": part(ell(59, 62, 66, 69), (150, 40, 50), (104, 34, 40))
+    elif face_ == "study": rect(60, 65, 64, 65, (132, 48, 48))
     elif face_ == "focus": rect(57, 64, 65, 64, (132, 48, 48)); px((132, 48, 48), (66, 63), (67, 62))
     elif face_ == "panic":
         part(shape([(55, 62), (62, 61), (69, 62), (69, 68), (62, 70), (55, 68)]), (150, 40, 50), (104, 34, 40))
@@ -175,9 +182,22 @@ def spin(spr, scale, deg):
     a = np.asarray(im.resize([max(1, int(v*scale)) for v in im.size], Image.NEAREST)); return a[..., :3], a[..., 3] > 0
 def big(a, k): return Image.fromarray(a).resize((a.shape[1]*k, a.shape[0]*k), Image.NEAREST)
 
-# ---------- avatar
-def avatar():
-    bg = scene(128, 128).copy(); blit(bg, character()); return big(bg, 8)
+# ---------- avatar: hunched over a laptop on plain white
+def avatar(n=96):
+    head, solid = character(face_="study", body=False)
+    skin = np.isin(head @ np.array((65536, 256, 1)), [c[0]*65536+c[1]*256+c[2] for c in (SK, SK2)])
+    for y, k in ((64, .1), (69, .12)):          # screen light on the lower face
+        m = skin & (np.arange(128)[:, None] >= y); head[m] = head[m]*(1-k)+np.array((226, 240, 255))*k
+    canvas(n, n); cv[:] = 255; c = n/2
+    for m in (1, -1):                            # shoulders and forearms, hands behind the screen
+        part(shape([(c+m*x, y) for x, y in ((2, 62), (14, 62), (21, 67), (27, 79), (26, 87), (12, 88), (2, 88))]), SW if m < 0 else SW2, SWL)
+        stroke([(c+m*17, 74), (c+m*20, 82)], 1, SWL)
+    blit(cv, (head, solid), c-64, 0)
+    rect(24, 91, 71, 91, (206, 208, 220)); rect(28, 92, 67, 92, (228, 230, 238))
+    part(poly([(c-19, 72), (c+19, 72), (c+20, 90), (c-20, 90)]), (206, 210, 224), (40, 40, 58))
+    rect(29, 72, 66, 72, (244, 248, 255)); rect(28, 88, 67, 89, (160, 164, 184))
+    px(P[1], (47, 79), (48, 79), (47, 82), (48, 82), (46, 80), (46, 81), (49, 80), (49, 81)); px((255, 240, 246), (47, 80), (48, 80), (47, 81), (48, 81))
+    return big(np.roll(cv, -3, 0), 11)           # sits a little higher so the circle crop clears the laptop
 
 # ---------- pig (faces right)
 def pig(step=0, scared=False):
